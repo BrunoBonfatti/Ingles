@@ -263,7 +263,7 @@ function pickVoice(){try{const v=speechSynthesis.getVoices();
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 function say(text,slow){
   try{const s=window.speechSynthesis;if(!s)return;s.cancel();if(!gbVoice)pickVoice();
-    const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";if(gbVoice)u.voice=gbVoice;u.rate=slow?.6:.88;s.speak(u)}catch(e){}
+    const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";if(gbVoice)u.voice=gbVoice;u.rate=slow?.38:.85;s.speak(u)}catch(e){}
 }
 const saveProgress=()=>saveLocal();
 

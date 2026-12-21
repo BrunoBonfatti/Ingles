@@ -128,7 +128,7 @@ function streak(){
 let gb=null;
 function pick(){try{const v=speechSynthesis.getVoices();gb=v.find(x=>/en[-_]GB/i.test(x.lang)&&/daniel|kate|serena|arthur|martha/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
 try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
-function say(t,slow){try{const s=speechSynthesis;s.cancel();if(!gb)pick();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";if(gb)u.voice=gb;u.rate=slow?.6:.88;s.speak(u)}catch(e){}}
+function say(t,slow){try{const s=speechSynthesis;s.cancel();if(!gb)pick();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";if(gb)u.voice=gb;u.rate=slow?.38:.85;s.speak(u)}catch(e){}}
 
 /* recording */
 const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
