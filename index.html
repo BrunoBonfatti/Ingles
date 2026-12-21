@@ -2,27 +2,58 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Arthur's English</title>
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English">
+<meta name="theme-color" content="#1f1a16">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#15120f);--ink:light-dark(#1f1a16,#f5eee4);--soft:light-dark(#6a5e52,#bcae9f);--card:light-dark(#fff,#211c18);--line:light-dark(#eadfce,#3a322a)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Andika,system-ui,sans-serif}
-header{background:var(--ink);color:var(--bg);padding:28px max(5vw,16px)}
-h1{font:600 clamp(32px,6vw,48px)/1.05 Fredoka,sans-serif;margin:0}
-main{max-width:900px;margin:0 auto;padding:24px max(5vw,16px);display:grid;gap:16px}
-a.c{display:flex;gap:18px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
-a.c:focus-visible{outline:3px solid #ffcf3f;outline-offset:2px}
-.t{width:84px;height:84px;flex:none;border-radius:20px;display:grid;place-items:center;color:#fff;font:600 34px Fredoka,sans-serif;background:linear-gradient(135deg,#d8342a 50%,#2453c9 50%)}
-h2{font:600 24px Fredoka,sans-serif;margin:0}
-p{margin:4px 0 0;color:var(--soft)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#15120f);--ink:light-dark(#1f1a16,#f5eee4);--soft:light-dark(#6a5e52,#bcae9f);--card:light-dark(#fff,#211c18);--line:light-dark(#eadfce,#3a322a);--sun:#ffcf3f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Andika,system-ui,sans-serif;min-height:100vh}
+header{background:#1f1a16;color:#fffaf2;padding:calc(26px + env(safe-area-inset-top)) max(5vw,18px) 26px}
+h1{font:600 clamp(34px,6vw,52px)/1.05 Fredoka,sans-serif;margin:0}
+header p{margin:6px 0 0;color:#cfc3b4}
+main{max-width:1000px;margin:0 auto;padding:24px max(5vw,18px) calc(30px + env(safe-area-inset-bottom))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+a.mod{display:grid;grid-template-rows:auto 1fr;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .12s}
+a.mod:active{transform:scale(.98)}
+a.mod:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.art{aspect-ratio:16/10;display:grid;place-items:center;font:600 clamp(56px,9vw,80px)/1 Fredoka,sans-serif;color:#fff;background:linear-gradient(135deg,#d8342a 50%,#2453c9 50%)}
+.art span{display:flex;gap:.6em}
+.txt{padding:14px 16px 16px}
+.txt h2{font:600 24px/1.1 Fredoka,sans-serif;margin:0}
+.txt p{margin:4px 0 10px;color:var(--soft)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.prog{font:600 15px Fredoka,sans-serif;margin-top:6px}
+.soon{border:2px dashed var(--line);border-radius:26px;display:grid;place-items:center;padding:24px;color:var(--soft);text-align:center;min-height:200px}
+.tip{margin-top:26px;font-size:15px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Arthur's English</h1></header>
+<header><h1>Arthur's English</h1><p>Pick a module.</p></header>
 <main>
-  <a class="c" href="sound-camp/"><span class="t">R J</span><span><h2>R &amp; J Sound Camp</h2><p>10 days · listen, say, read and write</p></span></a>
+  <div class="grid" id="grid"></div>
+  <p class="tip">On the iPad: open this page in Safari, tap Share, then “Add to Home Screen”. It opens like an app and works without internet.</p>
 </main>
+<script>
+{
+const MODULES=[
+  {href:"sound-camp/",title:"R & J Sound Camp",sub:"10 days · listen, say, read, write",art:"<span><b>R</b><b>J</b></span>",days:10,
+   done:()=>{try{const s=JSON.parse(localStorage.getItem("rj-camp")||"{}");return Object.keys(s.done||{}).filter(k=>s.done[k]).length}catch(e){return 0}}}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("grid").innerHTML=MODULES.map(m=>{const d=m.done(),pct=Math.round(d/m.days*100);
+  return `<a class="mod" href="${m.href}"><div class="art">${m.art}</div><div class="txt"><h2>${esc(m.title)}</h2><p>${esc(m.sub)}</p>
+   <div class="bar"><i style="width:${pct}%"></i></div><div class="prog">${d} of ${m.days} days ★</div></div></a>`}).join("")
+  +`<div class="soon">New modules will appear here.</div>`;
+if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+}
+</script>
 </body>
 </html>

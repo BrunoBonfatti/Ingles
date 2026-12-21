@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R and J Sound Camp</title>
 <meta name="claude:search" content="A 10-day English pronunciation and writing practice app for a child learning the English R and J sounds. Each day has a short tip, words to hear and say, a listening game with word pairs, sentences to read aloud and a writing task typed or written with a pencil, that can be sent to a parent. Like a phonics workbook turned into an interactive app.">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1f1a16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -29,6 +33,8 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .top h1{font-size:clamp(28px,5vw,40px)}
 .top h1 b{color:var(--r)}.top h1 i{color:var(--j);font-style:normal}
 
+.tl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.home{color:var(--bg);text-decoration:none;font:700 16px Fredoka,sans-serif;border:2px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:12px;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center}
 .days{display:flex;gap:6px;flex-wrap:wrap}
 .dy{width:44px;height:44px;border-radius:12px;border:2px solid color-mix(in srgb,var(--bg) 35%,transparent);background:transparent;color:var(--bg);font:700 17px Fredoka,sans-serif;position:relative}
 .dy[aria-current=true]{background:var(--sun);border-color:var(--sun);color:#1f1a16}
@@ -36,7 +42,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .dy[aria-current=true].done::after{color:var(--r)}
 </style>
 <header class="top"><div class="wrap">
-  <h1><b>R</b> &amp; <i>J</i> Sound Camp</h1>
+  <div class="tl"><a class="home" href="../" aria-label="Back to menu">‹ Menu</a><h1><b>R</b> &amp; <i>J</i> Sound Camp</h1></div>
   <nav class="days" id="days" aria-label="Days"></nav>
 </div></header>
 
@@ -59,6 +65,23 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 <style>
 main{padding:8px 0 30px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:6px}
+.fig{margin:0;background:var(--bg);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.fig.bad{border-color:color-mix(in srgb,var(--r) 45%,var(--line))}
+.fig .pic{position:relative;aspect-ratio:300/250}
+.fig svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.fig .b{animation:flip 1.6s infinite steps(1)}
+@keyframes flip{0%{opacity:0}50%{opacity:1}}
+.fig figcaption{padding:10px 12px;font-size:17px;line-height:1.35}
+.fig figcaption b{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px;display:block}
+.fig.bad figcaption b{color:var(--r)}
+.bzw{animation:bz .35s infinite alternate}@keyframes bz{from{opacity:.15}to{opacity:1}}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:14px;color:var(--soft)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:50%}
+.mirror{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.mirror video{width:180px;height:180px;border-radius:50%;object-fit:cover;transform:scaleX(-1);border:4px solid var(--sun);background:#000}
+a.btn{text-decoration:none;color:inherit}
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,24px);margin-top:16px}
 .card h3{font-size:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .card h3 small{font:400 15px Andika,sans-serif;color:var(--soft)}
@@ -112,13 +135,14 @@ textarea{width:100%;min-height:170px;font:20px/1.6 Andika,sans-serif;color:var(-
 
 <style>
 .parent{background:var(--card);border-top:2px solid var(--line);padding:24px 0 40px}
-.parent .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.parent .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .parent h3{font-size:19px;margin-bottom:6px}.parent p{margin:0 0 6px;font-size:15px}
 @media(max-width:760px){.parent .wrap{grid-template-columns:1fr}}
 </style>
 <section class="parent"><div class="wrap">
   <div><h3>Para os pais: como usar</h3><p>Um dia por vez, uns 20 minutos. Ele toca nas palavras para ouvir (voz britânica do próprio iPad), repete em voz alta, joga o "Which one?", lê as frases e escreve no fim, digitando ou com a caneta. Tudo fica guardado neste iPad.</p></div>
   <div><h3>Gravar e conferir a fala</h3><p><b>Record me</b> grava a leitura para ele se ouvir; <b>Send my reading to Dad</b> manda o áudio para você. <b>Check my reading</b> usa o ditado do iPad e marca em verde as palavras que saíram claras. Na primeira vez o Safari pede o microfone: toque em Permitir.</p></div>
+  <div><h3>Vídeos</h3><p>Os desenhos mostram a boca de lado. Para ver por dentro de verdade, o site Seeing Speech (Universidade de Glasgow) tem vídeos de ressonância do R inglês: <a href="https://www.seeingspeech.ac.uk/r-and-l-in-english/?type=r" target="_blank" rel="noopener">seeingspeech.ac.uk</a>. O botão "Watch a video" abre a busca da série <i>The Sounds of English</i> da BBC no YouTube (pode ter anúncios).</p></div>
   <div><h3>Para eu corrigir</h3><p><b>Send to Dad</b> gera uma imagem com a tarefa e o que ele escreveu (inclusive à mão) e abre o compartilhar do iPad: mande para o seu WhatsApp ou e-mail. Depois anexe a imagem no chat do Claude e peça a correção.</p></div>
 </div></section>
 
@@ -260,6 +284,14 @@ function renderApp(){
   const d=DAYS[st.day],n=st.day+1,heard=st.heard[n]||{};
   const draft=st.drafts[n]||"",mode=st.mode[n]||"type";
   $("#app").innerHTML=`
+  <section class="card"><h3>How to make the sound <small>look at the mouth, then try it</small></h3>
+    <div class="how">${HOW[st.day].map(figHTML).join("")}</div>
+    <div class="key"><span><i style="background:#e0262a"></i>red = the tongue touches here</span><span><i style="background:#ffcf3f"></i>yellow circle = your voice buzzes</span><span>⊗ = no buzz, only air</span><span><i style="background:#2f6fe4"></i>blue = air comes out</span></div>
+    <div class="mirror"><button class="btn" type="button" id="mirror">Use the mirror</button>
+      <a class="btn" href="${esc(VIDEO[DAYS[st.day].k==="j"?"j":"r"])}" target="_blank" rel="noopener">Watch a video</a>${DAYS[st.day].k==="rj"?`<a class="btn" href="${esc(VIDEO.j)}" target="_blank" rel="noopener">Video: J</a>`:""}
+      <video id="cam" playsinline muted autoplay hidden></video></div>
+  </section>
+
   <section class="card"><h3><span class="n">1</span> Listen and say <small>tap a word, then say it 3 times</small></h3>
     <div class="words" id="words">${d.words.map(w=>`<button class="w${heard[w]?" heard":""}" type="button" data-word="${esc(w)}"><span>${mark(w,d.k)}</span>${heard[w]?ICON.chk:ICON.spk}</button>`).join("")}</div>
     <div class="row" style="margin-top:12px"><button class="btn" type="button" id="allslow">${ICON.slow} All words, slowly</button></div>
@@ -295,6 +327,81 @@ function renderApp(){
   lightUp();
 }
 function render(){renderDays();renderHero();renderApp();}
+
+/* Side view of the mouth (face looks LEFT). Returns SVG string. */
+const MOUTH=(()=>{
+const SKIN="#f3c9a8",SKIN2="#e2a986",CAV="#7a2b33",TEETH="#ffffff",TONG="#ef7f8f",TONG2="#d95a6e",RED="#e0262a",AIR="#2f6fe4";
+const PAL="M86,111 C92,103 99,101 106,104 C113,107 120,99 132,93 C158,81 192,84 212,95 C224,102 232,112 233,126";
+const head=`M20,40 C40,20 120,10 190,22 C250,32 285,70 290,120 L292,250 L235,250 C232,236 232,236 232,236 C200,212 160,190 112,167 C100,161 92,160 86,160 L84,158 L70,160 C62,163 52,170 50,182 C48,196 58,206 72,212 C90,222 104,236 110,250 L20,250 Z`;
+/* shapes: tongue paths */
+const T={
+ rest:"M232,236 L238,176 C232,142 200,124 160,126 C125,128 100,140 91,151 C93,157 101,162 112,166 C150,186 200,206 232,236Z",
+ r:"M232,236 L238,176 C236,152 212,140 178,142 C152,144 134,140 124,128 C118,121 116,114 120,110 C125,107 129,113 128,122 C127,140 120,156 112,166 C150,186 200,206 232,236Z",
+ j:"M232,236 L238,176 C236,146 206,126 168,118 C146,113 124,104 106,105 C97,106 92,112 95,120 C99,134 106,152 112,166 C150,186 200,206 232,236Z",
+ jOpen:"M232,236 L238,176 C236,148 206,130 168,124 C146,121 124,116 108,117 C99,118 94,124 97,132 C101,142 106,154 112,166 C150,186 200,206 232,236Z",
+ x:"M232,236 L238,176 C240,136 228,108 210,104 C186,102 152,124 124,138 C106,146 95,150 92,153 C95,158 102,162 112,166 C150,186 200,206 232,236Z",
+ y:"M232,236 L238,176 C236,140 206,104 160,100 C130,99 108,124 96,146 C98,155 104,161 112,166 C150,186 200,206 232,236Z",
+ tap:"M232,236 L238,176 C234,146 206,130 170,132 C140,134 116,128 104,112 C100,106 97,105 96,110 C96,124 104,150 112,166 C150,186 200,206 232,236Z",
+ h:"M232,236 L238,180 C232,150 200,138 160,140 C125,142 100,150 92,156 C95,160 102,163 112,166 C150,186 200,206 232,236Z"
+};
+function lips(round){
+  const dx=round?-7:0;
+  return `<path d="M${84+dx-4},104 C${72+dx},104 ${58+dx},108 ${52+dx},${round?117:119} C${60+dx},${round?121:123} ${74+dx},122 ${86},118 Z" fill="${SKIN2}"/>
+   <path d="M${86},150 C${74+dx},148 ${60+dx},${round?150:151} ${52+dx},${round?146:148} C${56+dx},${round?160:162} ${70+dx},166 ${86},164 Z" fill="${SKIN2}"/>`;
+}
+function buzz(on){
+  if(!on)return `<g transform="translate(262,206)"><circle r="13" fill="#fff" stroke="#333" stroke-width="2"/><path d="M-6,-6 L6,6 M6,-6 L-6,6" stroke="#333" stroke-width="2.4" stroke-linecap="round"/></g>`;
+  return `<g transform="translate(262,206)" class="bz"><circle r="13" fill="#ffcf3f" stroke="#333" stroke-width="2"/><path d="M-6,0 l3,-5 l3,10 l3,-10 l3,5" fill="none" stroke="#333" stroke-width="2.2" stroke-linejoin="round"/></g>
+   <path class="bzw" d="M282,192 q6,14 0,28 M290,186 q9,20 0,40" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>`;
+}
+function draw(o){
+  /* o: {tongue, round, voice, touch:"ridge"|"velum"|null, gap:true, air:true, vib:true, cross:true} */
+  let s=`<svg viewBox="0 0 300 250" class="mouth" role="img" aria-label="${o.label||"Side view of the mouth"}">
+  <rect width="300" height="250" fill="#ffffff"/>
+  <path d="M300,0 L70,0 C62,20 60,40 62,52 C50,62 30,76 24,86 C22,92 30,96 46,98 C52,99 56,102 56,106 L52,117 L52,148 C54,170 50,186 56,198 C70,214 100,222 126,226 C140,234 146,242 148,250 L300,250 Z" fill="${SKIN}"/>
+  <path d="${PAL} L233,236 C200,212 160,190 112,167 C100,161 92,160 86,160 Z" fill="${CAV}"/>
+  <rect x="78" y="106" width="10" height="20" rx="3" fill="${TEETH}"/>
+  <rect x="79" y="140" width="9" height="19" rx="3" fill="${TEETH}"/>
+  <path d="${T[o.tongue]}" fill="${TONG}" stroke="${TONG2}" stroke-width="2"/>
+  <path d="${PAL}" fill="none" stroke="${SKIN2}" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="120" cy="40" r="6" fill="#3a2a22"/><path d="M104,28 q16,-10 30,0" stroke="#3a2a22" stroke-width="3" fill="none" stroke-linecap="round"/>
+  ${lips(o.round)}`;
+  if(o.touch==="ridge")s+=`<path d="M100,105 C110,104 120,103 132,98" stroke="${RED}" stroke-width="6" stroke-linecap="round" fill="none"/>`;
+  if(o.touch==="velum")s+=`<path d="M196,100 C206,100 214,102 222,106" stroke="${RED}" stroke-width="6" stroke-linecap="round" fill="none"/>`;
+  if(o.touch==="tip")s+=`<circle cx="99" cy="106" r="6" fill="${RED}"/>`;
+  if(o.gap)s+=`<g stroke="#ffcf3f" stroke-width="3" stroke-linecap="round" fill="none"><path d="M122,107 L122,99"/><path d="M118,103 l4,-5 l4,5"/></g>`;
+  if(o.vib)s+=`<path d="M86,96 l6,-6 l6,6 l6,-6 l6,6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>`;
+  if(o.air)s+=`<g stroke="${AIR}" stroke-width="3" stroke-linecap="round" fill="none"><path d="M70,134 L30,130"/><path d="M70,140 L26,142"/><path d="M38,124 l-8,6 l8,4"/></g>`;
+  s+=buzz(o.voice);
+  if(o.cross)s+=`<path d="M14,14 L286,236 M286,14 L14,236" stroke="${RED}" stroke-width="10" stroke-linecap="round" opacity=".85"/>`;
+  return s+`</svg>`;
+}
+return {draw,T};
+})();
+
+const P={
+ r:{o:{tongue:"r",round:true,voice:true,gap:true},t:"R: tongue tip UP",c:"Lift the tip. It does NOT touch the roof. Lips round. Voice on."},
+ rr:{o:{tongue:"tap",voice:true,touch:"tip",vib:true,cross:true},t:"Not the Spanish rr",c:"No shaking, no tapping like in perro.",bad:1},
+ tap:{o:{tongue:"tap",voice:true,touch:"tip",cross:true},t:"Not the r in pero",c:"In very and sorry, the tongue does not tap.",bad:1},
+ j:{o:{tongue:"j",round:true,voice:true,touch:"ridge"},o2:{tongue:"jOpen",round:true,voice:true,air:true},t:"J: press, then let go",c:"The tongue presses behind the top teeth, then lets go: j! Voice on."},
+ x:{o:{tongue:"x",voice:false,touch:"velum",air:true,cross:true},t:"Not the Spanish jota",c:"The back of the tongue scrapes. In English that sounds like H.",bad:1},
+ y:{o:{tongue:"y",voice:true},t:"This is Y (yes), not J",c:"For Y the tongue goes up but does NOT touch."},
+ ch:{o:{tongue:"j",round:true,voice:false,touch:"ridge"},o2:{tongue:"jOpen",round:true,voice:false,air:true},t:"CH: same tongue, no buzz",c:"CH is the same move as J, but only air. Hand on your throat: no buzz."}
+};
+const HOW=[["r","rr"],["j","x"],["r","rr"],["j","y"],["r","j"],["r","tap"],["j","ch"],["r","j"],["r","j"],["r","j"]].map(a=>a.map(k=>P[k]));
+const VIDEO={r:"https://www.youtube.com/results?search_query=BBC+Learning+English+The+Sounds+of+English+%2Fr%2F+right+wrong+sorry",
+             j:"https://www.youtube.com/results?search_query=BBC+Learning+English+The+Sounds+of+English+%2Fd%CA%92%2F"};
+function figHTML(f){
+  return `<figure class="fig${f.bad?" bad":""}"><div class="pic">${MOUTH.draw(Object.assign({label:f.t},f.o))}${f.o2?`<div class="b" style="position:absolute;inset:0">${MOUTH.draw(Object.assign({label:f.t},f.o2))}</div>`:""}</div>
+   <figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption></figure>`;
+}
+let camStream=null;
+async function toggleMirror(btn){
+  const v=$("#cam");if(!v)return;
+  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;v.hidden=true;btn.textContent="Use the mirror";return}
+  try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});v.srcObject=camStream;v.hidden=false;btn.textContent="Close the mirror";try{await v.play()}catch(e){}}
+  catch(e){btn.textContent="Mirror not available";btn.disabled=true}
+}
 
 /* ---------- listening game ---------- */
 const game={q:[],i:0,score:0,res:[],cur:null,
@@ -424,7 +531,8 @@ function lightUp(){
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
-  if(t.dataset.day!=null){st.day=+t.dataset.day;saveLocal();render();window.scrollTo({top:0,behavior:"smooth"});return}
+  if(t.id==="mirror"){toggleMirror(t);return}
+  if(t.dataset.day!=null){if(camStream){camStream.getTracks().forEach(x=>x.stop());camStream=null}st.day=+t.dataset.day;saveLocal();render();window.scrollTo({top:0,behavior:"smooth"});return}
   if(t.dataset.say!=null){say(t.dataset.say,false);return}
   if(t.dataset.slow!=null){say(t.dataset.slow,true);return}
   if(t.dataset.word!=null){const w=t.dataset.word,n=st.day+1;say(w,false);(st.heard[n]=st.heard[n]||{})[w]=1;t.classList.add("heard");t.lastElementChild.outerHTML=ICON.chk;saveProgress();return}
@@ -447,6 +555,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("input",e=>{if(e.target.id==="txt"){st.drafts[st.day+1]=e.target.value;saveLocal();const m=$("#savemsg");if(m)m.textContent=""}});
 
 render();
+if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("../sw.js").catch(()=>{})}
 }
 </script>
 </body>

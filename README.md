@@ -1,7 +1,10 @@
 # Ingles
 
-English practice for Arthur.
+Arthur's English app (installable, works offline).
 
-- `sound-camp/` — R & J Sound Camp (10 days of R and J sounds, speaking and writing)
+- `index.html`: menu of modules
+- `sound-camp/`: R & J Sound Camp (10 days: mouth diagrams, listening game, reading, writing)
+
+To add a module: create a folder with its `index.html`, add it to `MODULES` in `index.html` and to `FILES` in `sw.js`, then bump `VERSION` in `sw.js`.
 
 Site: https://brunobonfatti.github.io/Ingles/
