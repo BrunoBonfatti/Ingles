@@ -33,6 +33,13 @@ a.mod:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .soon{border:2px dashed var(--line);border-radius:26px;display:grid;place-items:center;padding:24px;color:var(--soft);text-align:center;min-height:200px}
 .tip{margin-top:26px;font-size:15px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+details{margin-top:22px;border-top:2px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font:600 18px Fredoka,sans-serif;min-height:44px;display:flex;align-items:center}
+details p{margin:6px 0 12px;max-width:68ch}
+.b{font:inherit;font-weight:700;color:inherit;background:var(--card);border:2px solid var(--ink);border-radius:14px;min-height:48px;padding:8px 16px;margin:0 8px 8px 0;cursor:pointer;display:inline-flex;align-items:center}
+.b:focus-within,.b:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.b input{position:absolute;width:1px;height:1px;opacity:0}
+#msg{font-weight:700}
 </style>
 </head>
 <body>
@@ -40,7 +47,15 @@ a.mod:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 <main>
   <div class="grid" id="grid"></div>
   <p class="tip">On the iPad: open this page in Safari, tap Share, then “Add to Home Screen”. It opens like an app and works without internet.</p>
+  <details id="parents"><summary>Para os pais: backup e uso sem internet</summary>
+    <p>O progresso fica só neste iPad. Faça um backup de vez em quando e mande para você mesmo. As gravações de voz não entram no backup.</p>
+    <button class="b" type="button" id="save">Salvar backup</button><label class="b">Restaurar backup<input type="file" id="load" accept=".txt,.json,text/plain,application/json"></label>
+    <p>Os sons das próximas lições são baixados sozinhos. Para usar tudo sem internet, por exemplo em viagem, baixe todos de uma vez.</p>
+    <button class="b" type="button" id="all">Baixar todos os sons</button>
+    <p id="msg" role="status"></p>
+  </details>
 </main>
+<script src="voice.js"></script>
 <script>
 {
 const MODULES=[
@@ -54,7 +69,33 @@ document.getElementById("grid").innerHTML=MODULES.map(m=>{const d=m.done(),pct=M
   return `<a class="mod" href="${m.href}"><div class="art"${m.bg?` style="background:${m.bg}"`:""}>${m.art}</div><div class="txt"><h2>${esc(m.title)}</h2><p>${esc(m.sub)}</p>
    <div class="bar"><i style="width:${pct}%"></i></div><div class="prog">${d} of ${m.days} days ★</div></div></a>`}).join("")
   +`<div class="soon">New modules will appear here.</div>`;
-if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+const $=q=>document.getElementById(q),KEYS=["rj-camp","words300"],msg=t=>{$("msg").textContent=t};
+$("save").onclick=async()=>{
+  const data={};try{KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v)data[k]=JSON.parse(v)})}catch(e){}
+  if(!Object.keys(data).length){msg("Ainda não há progresso para salvar.");return}
+  const d=new Date(),name=`arthur-english-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.txt`;
+  const f=new File([JSON.stringify({app:"arthur-english",v:1,data})],name,{type:"text/plain"});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});msg("Backup pronto.");return}}catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove();msg("Backup baixado.");
+};
+let pending=null;
+$("load").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{const o=JSON.parse(await f.text());if(o.app!=="arthur-english"||!o.data)throw 0;
+    pending=KEYS.filter(k=>o.data[k]&&typeof o.data[k]==="object").map(k=>[k,JSON.stringify(o.data[k])]);if(!pending.length)throw 0;
+    const n=o.data.words300&&o.data.words300.done?Object.keys(o.data.words300.done).length:0,s=o.data["rj-camp"]&&o.data["rj-camp"].done?Object.keys(o.data["rj-camp"].done).length:0;
+    $("msg").innerHTML=`Este backup tem ${n} dias de 300 Words e ${s} dias de Sound Camp. Ele substitui o progresso deste iPad. <button class="b" type="button" id="yes">Restaurar agora</button>`;
+    $("yes").onclick=()=>{try{pending.forEach(([k,v])=>localStorage.setItem(k,v));location.reload()}catch(x){msg("Não foi possível salvar neste aparelho.")}};
+  }catch(x){msg("Esse arquivo não é um backup do app.")}
+};
+$("all").onclick=async()=>{
+  const b=$("all");b.disabled=true;
+  try{const l=await (await fetch("audio/list.json")).json();let i=0,bad=0;
+    const one=async()=>{while(l.length){const f=l.pop();try{const r=await fetch(Voice.base+f);if(!r.ok)bad++;else await r.arrayBuffer()}catch(e){bad++}i++;if(i%10===0)msg(`Baixando: ${i} de ${i+l.length}`)}};
+    await Promise.all([one(),one(),one(),one()]);msg(bad?`Faltaram ${bad} sons. Tente de novo com internet melhor.`:"Pronto: todos os sons estão neste iPad.");
+  }catch(e){msg("Sem internet agora. Tente mais tarde.")}b.disabled=false;
+};
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
 </script>
 </body>

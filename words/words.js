@@ -240,7 +240,7 @@ const WORDS=[
 ["hard","difícil / duro","This puzzle is hard."],
 ["open","abrir / abierto","Open your books, please."],
 ["example","ejemplo","Can you give me an example?"],
-["begin","empezar","The class begins at eight."],
+["begin","empezar","Let's begin the class."],
 ["life","vida","I love my life."],
 ["always","siempre","I always brush my teeth."],
 ["those","esos / aquellos","Those birds are very loud."],
@@ -304,6 +304,12 @@ const WORDS=[
 ];
 /* pronunciation tips for words that are tricky for Spanish speakers */
 const TIPS={
+ of:"The F sounds like V: 'ov'.",has:"The S sounds like Z: 'haz'.",as:"The S sounds like Z: 'az'.",because:"Say 'bi-KOZ'.",
+ who:"Say 'hoo'. The W is silent.",write:"The W is silent: 'rite'.",know:"The K is silent. Sounds like 'no'.",answer:"The W is silent: 'AHN-suh'.",
+ many:"Say 'MEN-ee'.",any:"Say 'EN-ee'.",friend:"Say 'frend'. The I is silent.",country:"Say 'KUN-tree'.",mountains:"Say 'MOWN-tinz'.",picture:"Say 'PIK-chuh'.",
+ idea:"Say 'eye-DEE-uh'.",young:"Say 'yung'.",both:"TH without voice at the end: air between tongue and teeth.",earth:"Say 'urth'. TH without voice at the end.",
+ with:"TH at the end: tongue between your teeth.",without:"TH in the middle: tongue between your teeth.",other:"Say 'UH-thuh'. TH with voice.",another:"Say 'uh-NUH-thuh'. TH with voice.",together:"Say 'tuh-GE-thuh'. TH with voice.",
+ example:"Start with 'ig': 'ig-ZAHM-pul'.",always:"Say 'AWL-wayz'.",light:"The GH is silent: 'lite'.",night:"The GH is silent: 'nite'.",high:"The GH is silent: 'hi'.",might:"The GH is silent: 'mite'.",
  the:"TH: put the tip of your tongue between your teeth and buzz. Not 'de'.",
  they:"TH like in the: tongue between your teeth.",this:"TH: tongue between your teeth: this.",that:"TH: tongue between your teeth: that.",
  there:"TH: tongue between your teeth. The R at the end is quiet.",their:"Sounds the same as there.",them:"TH: tongue between your teeth.",
@@ -311,18 +317,26 @@ const TIPS={
  three:"TH without voice: air between your tongue and teeth. Not 'tree'.",think:"TH without voice: air between tongue and teeth. Not 'sink'.",thought:"TH without voice. Sounds like 'thort' (no R).",through:"TH without voice, then R: thr-oo.",things:"TH without voice: things, not 'tings'.",
  was:"Say 'woz'. The S sounds like Z.",one:"Say 'wun', like won.",said:"Say 'sed'.",does:"Say 'duz'.",
  would:"The L is silent: 'wood'.",could:"The L is silent: 'cood'.",should:"The L is silent: 'shood'.",walk:"The L is silent: 'wawk'.",talk:"The L is silent: 'tawk'.",
- people:"Say 'pee-pul'.",water:"Say 'waw-tuh'. The T is soft.",very:"V: top teeth on your bottom lip. Not 'bery'.",have:"V at the end: top teeth on your bottom lip.",
+ people:"Say 'pee-pul'.",water:"Say 'waw-tuh'. The R at the end is quiet.",very:"V: top teeth on your bottom lip. Not 'bery'.",have:"V at the end: top teeth on your bottom lip.",
  give:"V at the end: top teeth on your bottom lip.",live:"Short i, and V at the end.",over:"V in the middle: teeth on lip.",even:"Long ee, then V.",
  school:"Start with S, not 'es-school'.",study:"Start with S, not 'es-study'.",small:"Start with S, not 'es-small'.",start:"Start with S, not 'es-start'.",stop:"Start with S, not 'es-stop'.",story:"Start with S, not 'es-story'.",spell:"Start with S, not 'es-spell'.",still:"Start with S, not 'es-still'.",state:"Start with S, not 'es-state'.",
- eyes:"Say 'ayz'.",enough:"Say 'i-nuf'. The GH sounds like F.",laugh:"",
+ eyes:"Say 'ayz'.",enough:"Say 'i-nuf'. The GH sounds like F.",
  sea:"Long ee, like 'see'.",eat:"Long ee: eeet.",read:"Long ee: reed.",need:"Long ee: neeed.",
  world:"Hard word: 'wurld'. Say it slowly.",
  his:"Short i, and the S sounds like Z.",is:"The S sounds like Z: iz.",
  you:"Like the letter U.",your:"Say 'yor'.",
  just:"J sound! Tongue presses, then lets go.",change:"CH at the start, J sound at the end.",large:"J sound at the end: larj.",page:"J sound at the end: payj.",
- run:"R: lips round, tongue tip up, no rolling!",right:"R: lips round, no rolling. The GH is silent.",read2:"",
- animal:"Stress on the first part: AN-i-mal.",different:"Say DIF-rent (3 sounds: dif-runt).",important:"im-POR-tant.",
+ run:"R: lips round, tongue tip up, no rolling!",right:"R: lips round, no rolling. The GH is silent.",
+ animal:"Stress on the first part: AN-i-mal.",different:"Say it in two parts: DIF-runt.",important:"im-POR-tant.",
  children:"CH at the start: chil-dren.",
  sometimes:"Say 'sum-times'.",something:"Say 'sum-thing'. TH without voice.",
- eight:"",car:"British English: the R at the end is quiet: 'cah'.",father:"Say 'fah-thuh'.",mother:"Say 'muh-thuh'. TH with voice."
+ car:"British English: the R at the end is quiet: 'cah'.",father:"Say 'fah-thuh'.",mother:"Say 'muh-thuh'. TH with voice."
 };
+
+/* a small picture for words you can see */
+const PICS={you:"👉",he:"👦",she:"👧",they:"👫",I:"🙋",we:"👨‍👩‍👧‍👦",one:"1️⃣",two:"2️⃣",three:"3️⃣",four:"4️⃣",first:"🥇",second:"🥈",number:"🔢",up:"⬆️",down:"⬇️",left:"⬅️",right:"➡️",out:"🚪",
+ write:"✍️",go:"🏃",look:"👀",see:"👀",time:"⏰",people:"👥",water:"💧",call:"📞",oil:"🫒",long:"🐍",day:"☀️",sound:"🔊",little:"🐭",small:"🐭",big:"🐘",large:"🐘",great:"🎉",good:"👍",no:"🚫",not:"🚫",
+ man:"👨",men:"👬",boy:"👦",girl:"👧",think:"🤔",thought:"🤔",say:"💬",said:"💬",talk:"🗣️",tell:"🗣️",help:"🆘",ask:"🙋",read:"📖",book:"📕",story:"📚",page:"📄",paper:"📄",letter:"✉️",list:"📝",study:"📚",learn:"🎓",school:"🏫",
+ home:"🏠",house:"🏡",hand:"✋",head:"🙂",eyes:"👁️",face:"😀",feet:"🦶",picture:"🖼️",play:"🎸",song:"🎵",hear:"👂",air:"💨",animal:"🐾",mother:"👩",father:"👨",family:"👨‍👩‍👧‍👦",children:"🧒",friend:"🤝",
+ world:"🌍",earth:"🌍",land:"🏝️",country:"🗺️",city:"🏙️",food:"🍕",eat:"🍽️",plant:"🪴",grow:"🌱",tree:"🌳",light:"💡",idea:"💡",night:"🌙",sea:"🌊",river:"🏞️",mountains:"⛰️",car:"🚗",walk:"🚶",run:"🏃",stop:"🛑",
+ watch:"📺",cut:"✂️",open:"📂",close:"🔒",white:"⬜",old:"👴",young:"👶",carry:"📦",turn:"🔄",change:"🔁",point:"☝️",add:"➕",answer:"✅",what:"❓",who:"❓",where:"📍",work:"💼",near:"📍",high:"🗻",new:"✨",together:"🤝",miss:"💔",life:"❤️",group:"👥"};
