@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>300 Words</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1f1a16">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8ff,#11151c);--ink:light-dark(#18202c,#eef2f8);--soft:light-dark(#5b6678,#a9b4c4);--card:light-dark(#ffffff,#1b222d);--line:light-dark(#dce5f2,#2d3746);--a:#1f8a5b;--sun:#ffcf3f;--r:#d8342a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Andika,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Andika,sans-serif;line-height:1.08;margin:0;font-weight:600}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#18202c;color:#f4f8ff;padding:16px 0}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
+.tl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.home{color:#f4f8ff;text-decoration:none;font:700 16px Fredoka,sans-serif;border:2px solid #ffffff55;border-radius:12px;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center}
+.top h1{font-size:clamp(28px,5vw,40px)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#ffffff1a;border-radius:999px;padding:6px 14px;font:600 16px Fredoka,sans-serif}
+.chip b{color:var(--sun)}
+.hero{padding:22px 0 4px}
+.hero h2{font-size:clamp(26px,4.4vw,36px)}
+.hero p{margin:6px 0 0;color:var(--soft)}
+.prog{height:12px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--a);border-radius:99px}
+</style>
+<header class="top"><div class="wrap">
+  <div class="tl"><a class="home" href="../" aria-label="Back to menu">‹ Menu</a><h1>300 Words</h1></div>
+  <div class="stats" id="stats"></div>
+</div></header>
+<section class="hero"><div class="wrap" id="hero"></div></section>
+
+<style>
+main{padding:6px 0 30px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,24px);margin-top:16px}
+.card h3{font-size:23px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card h3 small{font:400 15px Andika,sans-serif;color:var(--soft)}
+.n{width:32px;height:32px;border-radius:10px;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 16px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font-weight:700}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.rec{border-color:var(--r);color:var(--r)}.btn.live{background:var(--r);border-color:var(--r);color:#fff}
+.btn.ok{background:var(--a);border-color:var(--a);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.word{background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:10px;align-content:start}
+.word.done{border-color:var(--a)}
+.word .btn{padding:6px 11px;min-height:44px;font-size:16px;gap:6px}
+.word .w{font:700 clamp(40px,7vw,56px)/1 Fredoka,sans-serif;letter-spacing:.01em}
+.word .es{color:var(--soft);font-style:italic}
+.word .ex{font-size:20px;line-height:1.4;background:var(--card);border-radius:14px;padding:10px 12px;border:1px solid var(--line)}
+.word .ex mark{background:color-mix(in srgb,var(--sun) 55%,transparent);color:inherit;border-radius:5px;padding:0 3px}
+.word .tip{font-size:15px;background:color-mix(in srgb,var(--a) 13%,var(--card));border-radius:12px;padding:8px 10px}
+.word .tip b{color:var(--a)}
+.note{font-size:15px;color:var(--soft);margin:8px 0 0}
+audio{width:100%;max-width:420px;margin-top:6px}
+.frames{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.frames span{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:6px 12px;font-size:18px}
+.rev{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rv{min-height:48px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font:600 20px Fredoka,sans-serif;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.rv small{font:400 13px Andika,sans-serif;color:var(--soft)}
+.finish{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:18px;padding:18px 20px;border-radius:22px;background:var(--sun);color:#18202c}
+.finish h3{font-size:24px}
+.finish .btn{border-color:#18202c;background:#18202c;color:#fff}
+details.all summary{cursor:pointer;font:600 20px Fredoka,sans-serif;min-height:44px;display:flex;align-items:center}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.grid button{min-height:40px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.grid button.lock{opacity:.35;cursor:default}
+</style>
+<main><div class="wrap" id="app"></div></main>
+
+<style>
+.parent{background:var(--card);border-top:2px solid var(--line);padding:24px 0 40px}
+.parent .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.parent h3{font-size:19px;margin-bottom:6px}.parent p{margin:0 0 6px;font-size:15px}
+.lnk{background:none;border:0;color:var(--r);font-weight:700;text-decoration:underline;padding:6px 0;min-height:44px}
+</style>
+<section class="parent"><div class="wrap">
+  <div><h3>Para os pais: como funciona</h3><p>São as 300 palavras mais comuns do inglês (lista de Fry), 3 por dia, durante 100 dias. Em cada palavra ele ouve, lê a frase-exemplo e fala em voz alta. Depois, em <b>Your turn</b>, diz uma frase sobre ele mesmo com cada palavra. É aí que está o treino de fala.</p></div>
+  <div><h3>Um dia de cada vez</h3><p>Quando ele toca em <b>I finished today</b>, as 3 palavras seguintes só abrem no dia seguinte, para criar o hábito diário. A revisão das palavras anteriores continua aberta. Algumas palavras têm uma dica de pronúncia para quem fala espanhol (TH, L muda, "es-" antes de S).</p></div>
+  <div><h3>Ajustes</h3><p>Se precisar liberar o próximo dia hoje: <button class="lnk" type="button" id="unlock">liberar o próximo dia agora</button></p><p>Para recomeçar do zero: <button class="lnk" type="button" id="reset">apagar o progresso</button></p><p id="pmsg" class="note"></p></div>
+</div></section>
+
+<script src="words.js"></script>
+<script>
+{
+const ICON={spk:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+ slow:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 12h4"/></svg>',
+ mic:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ chk:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>'};
+const PER=3,DAYS=Math.ceil(WORDS.length/PER);
+const $=q=>document.querySelector(q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let st={done:{},said:{}};
+try{const o=JSON.parse(localStorage.getItem("words300")||"null");if(o)st=Object.assign(st,o)}catch(e){}
+const save=()=>{try{localStorage.setItem("words300",JSON.stringify(st))}catch(e){}};
+const doneCount=()=>Object.keys(st.done).length;
+/* which day to show: the next one, unless today's is already finished */
+function current(){
+  const n=doneCount();
+  if(n>0&&st.done[n-1]===today()&&st.unlock!==today()+":"+n)return {day:n-1,finished:true};
+  return {day:Math.min(n,DAYS-1),finished:n>=DAYS};
+}
+function streak(){
+  const dates=new Set(Object.values(st.done));let s=0;const d=new Date();
+  if(!dates.has(today()))d.setDate(d.getDate()-1);
+  for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(dates.has(k)){s++;d.setDate(d.getDate()-1)}else break}
+  return s;
+}
+
+/* voice */
+let gb=null;
+function pick(){try{const v=speechSynthesis.getVoices();gb=v.find(x=>/en[-_]GB/i.test(x.lang)&&/daniel|kate|serena|arthur|martha/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
+function say(t,slow){try{const s=speechSynthesis;s.cancel();if(!gb)pick();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";if(gb)u.voice=gb;u.rate=slow?.6:.88;s.speak(u)}catch(e){}}
+
+/* recording */
+const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+let rec=null;
+async function toggleRec(id,btn){
+  if(rec&&rec.state==="recording"){rec.stop();return}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+  catch(e){document.querySelectorAll(".rec").forEach(b=>b.hidden=true);const o=$("#o-"+id);if(o)o.innerHTML='<p class="note">The microphone is blocked. Ask Dad to allow it in Settings › Safari › Microphone.</p>';return}
+  const chunks=[];try{rec=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());return}
+  btn.classList.add("live");btn.innerHTML=ICON.mic+" Stop";
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());btn.classList.remove("live");btn.innerHTML=ICON.mic+" Record me";
+    const blob=new Blob(chunks,{type:rec.mimeType||"audio/mp4"}),o=$("#o-"+id);if(!o)return;
+    o._blob=blob;o.innerHTML=`<audio controls src="${URL.createObjectURL(blob)}"></audio>${id==="turn"?`<div class="row" style="margin-top:6px"><button class="btn" type="button" data-send="turn">Send to Dad</button></div>`:""}`};
+  rec.start();
+}
+async function sendAudio(id){
+  const o=$("#o-"+id);if(!o||!o._blob)return;const ext=/mp4|aac/.test(o._blob.type)?"m4a":/ogg/.test(o._blob.type)?"ogg":"webm";
+  const f=new File([o._blob],`Arthur-words-day${current().day+1}.${ext}`,{type:o._blob.type});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+}
+
+function hi(sentence,w){const re=new RegExp("\\b("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")\\b","i");return esc(sentence).replace(re,"<mark>$1</mark>")}
+function render(){
+  const c=current(),start=c.day*PER,words=WORDS.slice(start,start+PER),done=doneCount();
+  $("#stats").innerHTML=`<span class="chip">Words: <b>${Math.min(done*PER,WORDS.length)}</b> / ${WORDS.length}</span><span class="chip">Streak: <b>${streak()}</b> ${streak()===1?"day":"days"}</span>`;
+  $("#hero").innerHTML=`<h2>Day ${c.day+1} of ${DAYS}${c.finished?" · done!":""}</h2><p>${c.finished?"Great job today! Come back tomorrow for 3 new words.":"3 new words. Listen, read, then say them out loud."}</p><div class="prog"><i style="width:${Math.round(done/DAYS*100)}%"></i></div>`;
+  const review=WORDS.slice(Math.max(0,start-6),start);
+  $("#app").innerHTML=`
+  <section class="card"><h3><span class="n">1</span> Today's words <small>tap Listen, then say each word and sentence 3 times</small></h3>
+   <div class="three">${words.map((w,i)=>{const id="w"+i,tip=TIPS[w[0]];return `<div class="word${st.said[w[0]]?" done":""}" id="card-${id}">
+     <div class="w">${esc(w[0])}</div><div class="es">${esc(w[1])}</div>
+     <div class="row"><button class="btn" type="button" data-say="${esc(w[0])}">${ICON.spk} Listen</button><button class="btn" type="button" data-slow="${esc(w[0])}">${ICON.slow} Slowly</button></div>
+     <div class="ex">${hi(w[2],w[0])}</div>
+     <div class="row"><button class="btn" type="button" data-say="${esc(w[2])}">${ICON.spk} Sentence</button><button class="btn" type="button" data-slow="${esc(w[2])}">${ICON.slow} Slowly</button></div>
+     ${tip?`<div class="tip"><b>Tip:</b> ${esc(tip)}</div>`:""}
+     <div class="row">${canRec?`<button class="btn rec" type="button" data-rec="${id}">${ICON.mic} Record me</button>`:""}<button class="btn${st.said[w[0]]?" ok":""}" type="button" data-said="${esc(w[0])}">${ICON.chk} I said it</button></div>
+     <div id="o-${id}"></div></div>`}).join("")}</div>
+  </section>
+
+  <section class="card"><h3><span class="n">2</span> Your turn <small>speak, don't write</small></h3>
+   <p style="margin:8px 0 0">Say one sentence about <b>you</b> with each word. Say it out loud, then record it.</p>
+   <div class="frames">${words.map(w=>`<span>… ${esc(w[0])} …</span>`).join("")}</div>
+   <p class="note">Example: “${esc(words[0][2])}” → change it to something true about you.</p>
+   <div class="row" style="margin-top:10px">${canRec?`<button class="btn rec" type="button" data-rec="turn">${ICON.mic} Record me</button>`:`<span class="note">Say your sentences to Dad or Mum.</span>`}</div>
+   <div id="o-turn"></div>
+  </section>
+
+  ${review.length?`<section class="card"><h3><span class="n">3</span> Quick review <small>tap a word, listen, say it</small></h3>
+   <div class="rev">${review.map(w=>`<button class="rv" type="button" data-say="${esc(w[0])}">${esc(w[0])}<small>${esc(w[1])}</small></button>`).join("")}</div></section>`:""}
+
+  <div class="finish"><div><h3>${c.finished?"Day "+(c.day+1)+" done! ★":"Finished?"}</h3><div>${c.finished?"New words tomorrow. You can still practise.":"Say all 3 words and your sentences first."}</div></div>
+   ${c.finished?"":`<button class="btn" type="button" id="finish">I finished today</button>`}</div>
+
+  <section class="card"><details class="all"><summary>All my words (${Math.min((done+(c.finished?0:0))*PER,WORDS.length)})</summary>
+   <div class="grid">${WORDS.map((w,i)=>{const open=i<(c.finished?done:done)*PER;return `<button type="button" ${open?`data-say="${esc(w[0])}"`:`class="lock" disabled`}>${esc(w[0])}</button>`}).join("")}</div></details></section>`;
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.say!=null){say(t.dataset.say,false);return}
+  if(t.dataset.slow!=null){say(t.dataset.slow,true);return}
+  if(t.dataset.rec!=null){toggleRec(t.dataset.rec,t);return}
+  if(t.dataset.send!=null){sendAudio(t.dataset.send);return}
+  if(t.dataset.said!=null){const w=t.dataset.said;st.said[w]=1;save();t.classList.add("ok");t.closest(".word").classList.add("done");return}
+  if(t.id==="finish"){const c=current();st.done[c.day]=today();save();render();window.scrollTo({top:0,behavior:"smooth"});return}
+  if(t.id==="unlock"){const n=doneCount();if(current().finished){st.unlock=today()+":"+n;save();render();$("#pmsg").textContent="Próximo dia liberado."}else $("#pmsg").textContent="O dia de hoje ainda não foi terminado.";return}
+  if(t.id==="reset"){if(t.dataset.sure){st={done:{},said:{}};save();render();$("#pmsg").textContent="Progresso apagado.";delete t.dataset.sure;t.textContent="apagar o progresso"}else{t.dataset.sure=1;t.textContent="toque de novo para confirmar"}return}
+});
+render();
+if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("../sw.js").catch(()=>{})}
+}
+</script>
+</body>
+</html>

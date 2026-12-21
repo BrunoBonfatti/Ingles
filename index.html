@@ -45,11 +45,13 @@ a.mod:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 {
 const MODULES=[
   {href:"sound-camp/",title:"R & J Sound Camp",sub:"10 days · listen, say, read, write",art:"<span><b>R</b><b>J</b></span>",days:10,
-   done:()=>{try{const s=JSON.parse(localStorage.getItem("rj-camp")||"{}");return Object.keys(s.done||{}).filter(k=>s.done[k]).length}catch(e){return 0}}}
+   done:()=>{try{const s=JSON.parse(localStorage.getItem("rj-camp")||"{}");return Object.keys(s.done||{}).filter(k=>s.done[k]).length}catch(e){return 0}}},
+  {href:"words/",title:"300 Words",sub:"3 words a day · say them out loud",art:"<span>300</span>",bg:"linear-gradient(135deg,#1f8a5b,#0f5c8a)",days:100,
+   done:()=>{try{const s=JSON.parse(localStorage.getItem("words300")||"{}");return Object.keys(s.done||{}).length}catch(e){return 0}}}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("grid").innerHTML=MODULES.map(m=>{const d=m.done(),pct=Math.round(d/m.days*100);
-  return `<a class="mod" href="${m.href}"><div class="art">${m.art}</div><div class="txt"><h2>${esc(m.title)}</h2><p>${esc(m.sub)}</p>
+  return `<a class="mod" href="${m.href}"><div class="art"${m.bg?` style="background:${m.bg}"`:""}>${m.art}</div><div class="txt"><h2>${esc(m.title)}</h2><p>${esc(m.sub)}</p>
    <div class="bar"><i style="width:${pct}%"></i></div><div class="prog">${d} of ${m.days} days ★</div></div></a>`}).join("")
   +`<div class="soon">New modules will appear here.</div>`;
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
