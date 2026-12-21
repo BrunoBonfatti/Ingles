@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R and J Sound Camp</title>
+<meta name="claude:search" content="A 10-day English pronunciation and writing practice app for a child learning the English R and J sounds. Each day has a short tip, words to hear and say, a listening game with word pairs, sentences to read aloud and a writing task typed or written with a pencil, that can be sent to a parent. Like a phonics workbook turned into an interactive app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#15120f);--ink:light-dark(#1f1a16,#f5eee4);--soft:light-dark(#6a5e52,#bcae9f);--card:light-dark(#ffffff,#211c18);--line:light-dark(#eadfce,#3a322a);--r:light-dark(#d8342a,#ff6a5c);--j:light-dark(#2453c9,#7ea2ff);--sun:light-dark(#ffcf3f,#d9a826);--ok:light-dark(#22803a,#6fd38a);--tintr:light-dark(#ffe9e5,#3a1e1b);--tintj:light-dark(#e6edff,#1b2340)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Andika,"Comic Neue",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Andika,sans-serif;line-height:1.05;margin:0;font-weight:600}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+[hidden]{display:none!important}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);color:var(--bg);padding:18px 0 14px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(28px,5vw,40px)}
+.top h1 b{color:var(--r)}.top h1 i{color:var(--j);font-style:normal}
+
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.dy{width:44px;height:44px;border-radius:12px;border:2px solid color-mix(in srgb,var(--bg) 35%,transparent);background:transparent;color:var(--bg);font:700 17px Fredoka,sans-serif;position:relative}
+.dy[aria-current=true]{background:var(--sun);border-color:var(--sun);color:#1f1a16}
+.dy.done::after{content:"★";position:absolute;top:-9px;right:-6px;font-size:15px;color:var(--sun)}
+.dy[aria-current=true].done::after{color:var(--r)}
+</style>
+<header class="top"><div class="wrap">
+  <h1><b>R</b> &amp; <i>J</i> Sound Camp</h1>
+  <nav class="days" id="days" aria-label="Days"></nav>
+</div></header>
+
+<style>
+.hero{padding:22px 0 6px}
+.hero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 24px;align-items:center}
+.big{width:clamp(110px,20vw,170px);aspect-ratio:1;border-radius:28px;display:grid;place-items:center;font:700 clamp(70px,13vw,110px)/1 Fredoka,sans-serif;color:#fff;background:#d8342a}
+.big.j{background:#2453c9}.big.rj{background:linear-gradient(135deg,#d8342a 50%,#2453c9 50%);font-size:clamp(48px,9vw,74px)}
+.hero h2{font-size:clamp(26px,4.4vw,38px)}
+.hero .day{font:600 15px Fredoka,sans-serif;color:var(--soft)}
+.steps{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.steps li{padding-left:28px;position:relative}
+.steps li::before{content:counter(s);counter-increment:s;position:absolute;left:0;top:2px;width:21px;height:21px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 13px/21px Fredoka,sans-serif;text-align:center}
+.steps{counter-reset:s}
+.es{margin:8px 0 0;color:var(--soft);font-style:italic}
+.es b{font-style:normal}
+@media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.big{width:100px;border-radius:22px;font-size:66px}}
+</style>
+<section class="hero"><div class="wrap" id="hero"></div></section>
+
+<style>
+main{padding:8px 0 30px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,24px);margin-top:16px}
+.card h3{font-size:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card h3 small{font:400 15px Andika,sans-serif;color:var(--soft)}
+.n{width:32px;height:32px;border-radius:10px;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-size:18px}
+.lead{margin:6px 0 12px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 16px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font-weight:700}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.r{border-color:var(--r);color:var(--r)}.btn.live{background:var(--r);border-color:var(--r);color:#fff}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.w{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:58px;padding:8px 12px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-size:21px;text-align:left}
+.w .i{color:var(--soft)}
+.w.heard{border-color:var(--ok)}.w.heard .i{color:var(--ok)}
+.w mark{background:none;color:var(--r);font-weight:700}.w mark.j{color:var(--j)}
+.note{font-size:15px;color:var(--soft);margin:10px 0 0}
+</style>
+<main><div class="wrap" id="app"></div></main>
+
+<style>
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pick{min-height:84px;border-radius:18px;border:3px solid var(--line);background:var(--bg);font:600 30px Fredoka,sans-serif}
+.pick.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}
+.pick.bad{border-color:var(--r);background:color-mix(in srgb,var(--r) 14%,var(--bg))}
+.score{font:600 20px Fredoka,sans-serif}
+.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.g{background:var(--ok)}.dots i.b{background:var(--r)}
+.sent{font-size:clamp(21px,3.2vw,26px);line-height:1.45;margin:8px 0 10px;padding:12px 14px;border-radius:14px;background:var(--bg);border:2px solid var(--line)}
+.sent .hit{color:var(--ok);font-weight:700}.sent .miss{text-decoration:underline wavy var(--r)}
+.heardtxt{font-size:15px;color:var(--soft);margin:4px 0 0}
+audio{width:100%;max-width:420px;margin-top:8px}
+</style>
+
+<style>
+.task{background:var(--bg);border-radius:14px;padding:12px 14px;border:2px dashed var(--line);margin-bottom:12px}
+.task p{margin:0}.frames{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.frames span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2px 10px}
+.mode{display:flex;gap:6px;margin-bottom:10px}
+.mode button{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+textarea{width:100%;min-height:170px;font:20px/1.6 Andika,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px;resize:vertical}
+.pad{position:relative;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fffef9;touch-action:none}
+.pad canvas{display:block;width:100%;height:340px;touch-action:none}
+.fb{margin-top:12px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--sun) 22%,var(--card));white-space:pre-wrap}
+.fb:empty{display:none}
+.saved{color:var(--ok);font-weight:700}
+.finish{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:18px;padding:18px 20px;border-radius:22px;background:var(--sun);color:#1f1a16}
+.finish h3{font-size:24px}
+.finish .btn{border-color:#1f1a16;background:#1f1a16;color:#fff}
+</style>
+
+<style>
+.parent{background:var(--card);border-top:2px solid var(--line);padding:24px 0 40px}
+.parent .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.parent h3{font-size:19px;margin-bottom:6px}.parent p{margin:0 0 6px;font-size:15px}
+@media(max-width:760px){.parent .wrap{grid-template-columns:1fr}}
+</style>
+<section class="parent"><div class="wrap">
+  <div><h3>Para os pais: como usar</h3><p>Um dia por vez, uns 20 minutos. Ele toca nas palavras para ouvir (voz britânica do próprio iPad), repete em voz alta, joga o "Which one?", lê as frases e escreve no fim, digitando ou com a caneta. Tudo fica guardado neste iPad.</p></div>
+  <div><h3>Gravar e conferir a fala</h3><p><b>Record me</b> grava a leitura para ele se ouvir; <b>Send my reading to Dad</b> manda o áudio para você. <b>Check my reading</b> usa o ditado do iPad e marca em verde as palavras que saíram claras. Na primeira vez o Safari pede o microfone: toque em Permitir.</p></div>
+  <div><h3>Para eu corrigir</h3><p><b>Send to Dad</b> gera uma imagem com a tarefa e o que ele escreveu (inclusive à mão) e abre o compartilhar do iPad: mande para o seu WhatsApp ou e-mail. Depois anexe a imagem no chat do Claude e peça a correção.</p></div>
+</div></section>
+
+<script>
+{
+const ICON={
+ spk:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+ slow:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 12h4"/></svg>',
+ mic:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ pen:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>',
+ chk:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>'
+};
+/* r = letters to colour red (R sound), j = blue (J sound) */
+const DAYS=[
+{t:"R at the start",s:"R",k:"r",
+ tip:["Make your lips round, like a small O.","Pull your tongue back. The tip does NOT touch the top of your mouth.","No rolling, no shaking! Try a long growl first: errrr… then say red."],
+ es:"No vibres la lengua como en <b>perro</b>. La punta de la lengua no toca el paladar.",
+ words:["red","run","rain","rabbit","robot","ring","road","rock"],
+ pairsQ:"R or W?",pairs:[["red","wed"],["ring","wing"],["rest","west"],["rake","wake"],["right","white"]],
+ read:["Ruby the rabbit runs on the red road.","The robot rings the bell in the rain."],
+ write:"Write 3 sentences. Use a word from today in each sentence.",frames:["I like …","My … is red.","A rabbit can …"],
+ focus:"capital letter at the start and full stop at the end; the R words"},
+{t:"J at the start",s:"J",k:"j",
+ tip:["Start with the CH sound, like in chocolate.","Now add your voice, make it buzz: ch → j.","Your tongue touches the top of your mouth, then lets go: j-ump!"],
+ es:"La J inglesa NO es la jota española (eso suena como H). Es como la <b>ch</b> de <b>chico</b>, pero con voz.",
+ words:["jump","jam","juice","jacket","jelly","jungle","job","June","July"],
+ pairsQ:"J or H?",pairs:[["jam","ham"],["jug","hug"],["jail","hail"],["Jim","him"],["jeep","heap"]],
+ read:["Jeff the Land Shark jumps in the jungle in June.","I like jam, jelly and orange juice."],
+ write:"What do you like to eat and drink? Write 3 sentences.",frames:["I like …","I don't like …","My favourite juice is …"],
+ focus:"I like / I don't like; the J words"},
+{t:"R friends: tr, dr, gr, br, fr, cr",s:"tr",k:"r",
+ tip:["Say the first sound, then slide into R fast: t-r → tree.","Do not put a vowel in the middle: say tree, not te-ree.","Keep the R soft, with round lips."],
+ es:"No metas una vocal: <b>tree</b>, no <b>teree</b>. Y la R suave, sin vibrar.",
+ words:["tree","train","dragon","drum","green","grass","brother","bread","friend","frog","crab","cry"],
+ pairsQ:"Is there an R?",pairs:[["tree","tea"],["bread","bed"],["crab","cab"],["frog","fog"],["grow","go"]],
+ read:["My brother has a green dragon and a big drum.","The frog and the crab cry on the train."],
+ write:"Write about a friend, your brother or your sister. Write 3 or 4 sentences.",frames:["My friend is …","He / She likes …","He / She plays …","We …"],
+ focus:"he/she + verb with -s (he likes, she plays)"},
+{t:"J sound with G: giraffe, orange, bridge",s:"G",k:"j",
+ tip:["G before e, i or y often sounds like J: giraffe, giant, magic.","At the end, -ge and -dge sound like J: orange, bridge.","Same J as yesterday: ch + voice."],
+ es:"La G antes de e/i suena como la J inglesa, no como la G o la J del español.",
+ words:["giraffe","giant","magic","gym","orange","page","large","bridge","badge"],
+ pairsQ:"J or Y?",pairs:[["jet","yet"],["Jess","yes"],["joke","yolk"],["jam","yam"],["juice","use"]],
+ read:["The giant giraffe eats a large orange.","Magic on page one: the bridge is gone!"],
+ write:"Describe an animal. Write 4 sentences.",frames:["It is …","It has …","It eats …","It lives in …"],
+ focus:"It + verb with -s (it has, it eats, it lives)"},
+{t:"Review: R and J",s:"RJ",k:"rj",
+ tip:["R: round lips, tongue back, no rolling.","J: ch + voice, tongue taps the top.","In British English the R at the END is quiet: car sounds like cah, teacher like teach-uh. Some voices in this app are American and say it. Both are OK!"],
+ es:"Al final de la palabra, en inglés británico casi no se dice la R: <b>car</b> suena “cah”.",
+ words:["car","star","teacher","water","more","door","here","jar"],
+ pairsQ:"Which one?",pairs:[["jam","ham"],["ring","wing"],["jet","yet"],["bread","bed"],["jug","hug"]],
+ read:["Red lorry, yellow lorry, red lorry, yellow lorry.","Jolly Jack the giraffe drinks juice by the river."],
+ write:"My room. Write 4 sentences.",frames:["There is …","There are …","My bed is …","I have …"],
+ focus:"there is (one thing) / there are (many things)"},
+{t:"R in the middle",s:"rr",k:"r",
+ tip:["In very and sorry, the R is the same soft R.","It is NOT the quick Spanish r in pero.","Go slowly: ve-ry, so-rry, then faster."],
+ es:"En <b>very</b> no hagas la r de <b>pero</b>. Es la misma R suave del día 1.",
+ words:["very","sorry","carry","story","parrot","every","around","orange"],
+ pairsQ:"Which one?",pairs:[["ring","wing"],["crab","cab"],["Jess","yes"],["jail","hail"],["frog","fog"]],
+ read:["I'm very sorry, my parrot ate your orange.","Every story starts around the river."],
+ write:"What did you do yesterday? Write 4 sentences.",frames:["Yesterday I played …","I jumped …","I carried …","Then I …"],
+ focus:"past tense with -ed (played, jumped, carried, watched)"},
+{t:"J or CH?",s:"J",k:"j",
+ tip:["J and CH are twins. Put your hand on your throat.","CH is a whisper: no buzz. chin, cheap.","J has a buzz: you feel it! joke, jeep."],
+ es:"Pon la mano en el cuello: con la J vibra, con la CH no.",
+ words:["enjoy","project","subject","pyjamas","vegetables","age","huge","cage"],
+ pairsQ:"J or CH?",pairs:[["jeep","cheap"],["joke","choke"],["Jane","chain"],["Jerry","cherry"],["Jess","chess"]],
+ read:["I enjoy playing chess with my dad.","Jane eats cheap cherries in her pyjamas."],
+ write:"What do you enjoy? Write 4 sentences with because.",frames:["I enjoy … because …","I don't enjoy … because …"],
+ focus:"because + a full reason (subject + verb)"},
+{t:"Music day: R and J together",s:"RJ",k:"rj",
+ tip:["Today R and J are in the same sentences.","Read slowly first, then a bit faster.","Clap the beat when you read."],
+ es:"Primero despacio, luego un poco más rápido.",
+ words:["guitar","strum","string","drum","rock","record","jazz","practise"],
+ pairsQ:"Which one?",pairs:[["red","wed"],["jam","yam"],["tree","tea"],["joke","choke"],["jug","hug"]],
+ read:["Jack strums the strings of his green guitar.","We practise rock and jazz on the drums."],
+ write:"How do you play your favourite song? Write 4 sentences.",frames:["First I …","Then I …","After that …","Finally …"],
+ focus:"order words: first, then, after that, finally"},
+{t:"Maths talk",s:"RJ",k:"rj",
+ tip:["Explain your thinking, step by step, like a teacher.","Use: First I… Then I… So the answer is… because…","Watch the R in triangle and the J in digit."],
+ es:"Explica cómo lo pensaste, paso a paso, en frases completas.",
+ words:["rectangle","triangle","fraction","ruler","larger","digit","change","gram"],
+ pairsQ:"Which one?",pairs:[["rest","west"],["jail","hail"],["crab","cab"],["jet","yet"],["Jane","chain"]],
+ read:["A rectangle has four right angles.","Three quarters is larger than one half."],
+ write:"Jack has 24 sweets. He gives 1/3 to his friend and 1/4 to his brother. How many sweets does Jack have now? Solve it and explain in 3 or 4 sentences.",frames:["First I …","Then I …","So the answer is …","because …"],
+ focus:"explaining a maths answer in full sentences. Correct answer: 1/3 of 24 = 8, 1/4 of 24 = 6, 8 + 6 = 14 given away, 24 - 14 = 10 sweets left"},
+{t:"Show day!",s:"★",k:"rj",
+ tip:["Today you show what you learned.","Read slowly and clearly. Round lips for R, buzz for J.","You can listen first, then read it yourself."],
+ es:"Hoy enseñas lo que aprendiste. Despacio y claro.",
+ words:["red","jump","tree","giraffe","very","enjoy","guitar","orange"],
+ pairsQ:"Which one?",pairs:[["jam","ham"],["ring","wing"],["joke","yolk"],["bread","bed"],["jeep","cheap"],["right","white"]],
+ read:["Last June, Jack and Ruby ran to the river.","A green frog jumped on a rock. Ruby was very surprised!","Jack played a rock song on his guitar, and the frog enjoyed the rhythm."],
+ write:"My best day ever. Write 5 sentences: when, where, who, what happened, how you felt.",frames:["Last … I went to …","I was with …","We …","Then …","I felt …"],
+ focus:"past tense (went, was, played, saw) and full sentences"}
+];
+
+const $=q=>document.querySelector(q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let REC=null; /* speech recognition */
+let st={day:0,done:{},pairs:{},heard:{},drafts:{},mode:{},ink:{}};
+try{const o=JSON.parse(localStorage.getItem("rj-camp")||"null");if(o)st=Object.assign(st,o)}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem("rj-camp",JSON.stringify(st))}catch(e){}};
+const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+let micOK=canRec?null:false;
+
+/* highlight R and J sounds in a word */
+function mark(w,k){
+  let h=esc(w);
+  if(k!=="j")h=h.replace(/(r+)/gi,'<mark>$1</mark>');
+  if(k!=="r")h=h.replace(/(dge|j|g(?=[eiy]))/gi,'<mark class="j">$1</mark>');
+  return h;
+}
+
+/* ---------- voice (the iPad's own British voice) ---------- */
+let gbVoice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();
+  gbVoice=v.find(x=>/en[-_]GB/i.test(x.lang)&&/daniel|kate|serena|arthur|martha/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(text,slow){
+  try{const s=window.speechSynthesis;if(!s)return;s.cancel();if(!gbVoice)pickVoice();
+    const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";if(gbVoice)u.voice=gbVoice;u.rate=slow?.6:.88;s.speak(u)}catch(e){}
+}
+const saveProgress=()=>saveLocal();
+
+/* ---------- render ---------- */
+function renderDays(){
+  $("#days").innerHTML=DAYS.map((d,i)=>`<button class="dy${st.done[i+1]?" done":""}" type="button" data-day="${i}" aria-current="${i===st.day}" aria-label="Day ${i+1}">${i+1}</button>`).join("");
+}
+function renderHero(){
+  const d=DAYS[st.day];
+  $("#hero").innerHTML=`<div class="big ${d.k==="j"?"j":d.k==="rj"?"rj":""}" aria-hidden="true">${d.k==="rj"&&d.s==="RJ"?"R J":esc(d.s)}</div>
+   <div><div class="day">Day ${st.day+1} of 10</div><h2>${esc(d.t)}</h2>
+   <ol class="steps">${d.tip.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>
+   <p class="es">${d.es}</p>
+   <div class="row" style="margin-top:10px"><button class="btn" type="button" data-say="${esc(d.words.slice(0,3).join(", "))}">${ICON.spk} Hear examples</button></div></div>`;
+}
+function renderApp(){
+  const d=DAYS[st.day],n=st.day+1,heard=st.heard[n]||{};
+  const draft=st.drafts[n]||"",mode=st.mode[n]||"type";
+  $("#app").innerHTML=`
+  <section class="card"><h3><span class="n">1</span> Listen and say <small>tap a word, then say it 3 times</small></h3>
+    <div class="words" id="words">${d.words.map(w=>`<button class="w${heard[w]?" heard":""}" type="button" data-word="${esc(w)}"><span>${mark(w,d.k)}</span>${heard[w]?ICON.chk:ICON.spk}</button>`).join("")}</div>
+    <div class="row" style="margin-top:12px"><button class="btn" type="button" id="allslow">${ICON.slow} All words, slowly</button></div>
+  </section>
+
+  <section class="card"><h3><span class="n">2</span> ${esc(d.pairsQ)} <small>listen and tap the word you hear</small></h3>
+    <div id="game"></div>
+  </section>
+
+  <section class="card"><h3><span class="n">3</span> Read aloud</h3>
+    <p class="lead">Listen first. Then read it yourself, slowly and clearly.</p>
+    <div id="reads">${d.read.map((s,i)=>`<div class="sent" id="sent${i}">${esc(s)}</div>
+      <div class="row"><button class="btn" type="button" data-say="${esc(s)}">${ICON.spk} Listen</button><button class="btn" type="button" data-slow="${esc(s)}">${ICON.slow} Slowly</button>
+      <button class="btn r mic" type="button" data-rec="${i}" ${micOK===false?"hidden":""}>${ICON.mic} Record me</button>
+      <button class="btn check" type="button" data-dict="${i}" hidden>${ICON.mic} Check my reading</button></div>
+      <div id="out${i}"></div>`).join('<div style="height:14px"></div>')}</div>
+  </section>
+
+  <section class="card"><h3><span class="n">4</span> Write</h3>
+    <div class="task"><p><b>${esc(d.write)}</b></p><div class="frames">${d.frames.map(f=>`<span>${esc(f)}</span>`).join("")}</div></div>
+    <div class="mode"><button type="button" data-mode="type" aria-pressed="${mode==="type"}">Type</button><button type="button" data-mode="pen" aria-pressed="${mode==="pen"}">${"Write with the pencil"}</button></div>
+    <div id="typebox" ${mode==="type"?"":"hidden"}><textarea id="txt" aria-label="Your writing" placeholder="Write here…">${esc(draft)}</textarea></div>
+    <div id="penbox" ${mode==="pen"?"":"hidden"}><div class="pad"><canvas id="pad" aria-label="Handwriting area"></canvas></div>
+      <div class="row" style="margin-top:8px"><button class="btn" type="button" id="undo">Undo</button><button class="btn" type="button" id="clear">Clear</button></div></div>
+    <p class="note">Your work is kept on this iPad. When you finish, send it to Dad.</p>
+    <div class="row" style="margin-top:10px"><button class="btn main" type="button" id="send">Send to Dad</button><span id="savemsg" class="saved" aria-live="polite"></span></div>
+  </section>
+
+  <div class="finish"><div><h3>${st.done[n]?"Day "+n+" done! ★":"Finished everything?"}</h3><div>${st.done[n]?"Great work. See you tomorrow!":"Tap the button to get your star."}</div></div>
+    <button class="btn" type="button" id="done">${st.done[n]?"Next day →":"I finished day "+n}</button></div>`;
+  game.start();
+  pad.init();
+  lightUp();
+}
+function render(){renderDays();renderHero();renderApp();}
+
+/* ---------- listening game ---------- */
+const game={q:[],i:0,score:0,res:[],cur:null,
+ start(){const d=DAYS[st.day];this.q=d.pairs.map(p=>p.slice()).sort(()=>Math.random()-.5);this.i=0;this.score=0;this.res=[];this.cur=null;this.draw()},
+ draw(){
+  const el=$("#game");if(!el)return;
+  if(this.i>=this.q.length){
+    const n=st.day+1;st.pairs[n]=Math.max(st.pairs[n]||0,this.score);saveProgress();
+    el.innerHTML=`<p class="score">You got ${this.score} of ${this.q.length}! ${this.score===this.q.length?"Perfect ears!":""}</p><div class="dots">${this.res.map(r=>`<i class="${r?"g":"b"}"></i>`).join("")}</div><div class="row" style="margin-top:12px"><button class="btn" type="button" id="again">Play again</button></div>`;return}
+  const p=this.q[this.i];if(!this.cur)this.cur=p[Math.random()<.5?0:1];
+  const opts=[...p].sort();
+  el.innerHTML=`<div class="row"><button class="btn main" type="button" id="play">${ICON.spk} Play the word</button><span class="score">${this.i+1} / ${this.q.length}</span>
+   <div class="dots">${this.q.map((_,k)=>`<i class="${k<this.res.length?(this.res[k]?"g":"b"):""}"></i>`).join("")}</div></div>
+   <div class="pairs">${opts.map(o=>`<button class="pick" type="button" data-pick="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+ },
+ pick(w,btn){
+  if(this.locked)return;this.locked=true;
+  const ok=w===this.cur;this.res.push(ok);if(ok)this.score++;
+  btn.classList.add(ok?"good":"bad");
+  if(!ok){const g=document.querySelector(`.pick[data-pick="${CSS.escape(this.cur)}"]`);if(g)g.classList.add("good")}
+  setTimeout(()=>{this.locked=false;this.i++;this.cur=null;this.draw()},ok?700:1500);
+ }};
+
+/* ---------- handwriting pad ---------- */
+const pad={strokes:[],cur:null,cv:null,hasPen:false,
+ init(){const cv=$("#pad");this.cv=cv;if(!cv)return;const n=st.day+1;st.ink[n]=st.ink[n]||[];this.strokes=st.ink[n];this.size();
+  cv.onpointerdown=e=>{if(e.pointerType==="touch"&&pad.hasPen)return;if(e.pointerType==="pen")pad.hasPen=true;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}this.cur=[this.pt(e)];this.strokes.push(this.cur);this.draw()};
+  cv.onpointermove=e=>{if(!this.cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];(evs.length?evs:[e]).forEach(v=>this.cur.push(this.pt(v)));this.draw()};
+  cv.onpointerup=cv.onpointercancel=()=>{if(this.cur){this.cur=null;saveLocal()}};
+ },
+ pt(e){const r=this.cv.getBoundingClientRect(),q=v=>Math.round(v*1000)/1000;return[q((e.clientX-r.left)/r.width),q((e.clientY-r.top)/r.height),q(e.pressure||.5)]},
+ size(){const cv=this.cv;if(!cv||!cv.clientWidth)return;const dpr=window.devicePixelRatio||1;cv.width=Math.round(cv.clientWidth*dpr);cv.height=Math.round(cv.clientHeight*dpr);this.draw()},
+ paint(g,W,H,ox,oy){
+  ox=ox||0;oy=oy||0;g.fillStyle="#fffef9";g.fillRect(ox,oy,W,H);
+  const gap=H/5;g.strokeStyle="#c9d6f2";g.lineWidth=Math.max(1,W/700);for(let y=gap;y<H-1;y+=gap){g.beginPath();g.moveTo(ox,oy+y);g.lineTo(ox+W,oy+y);g.stroke()}
+  g.strokeStyle="#1f1a16";g.fillStyle="#1f1a16";g.lineCap="round";g.lineJoin="round";
+  this.strokes.forEach(s=>{for(let k=1;k<s.length;k++){g.lineWidth=Math.max(1.5,W/320*(.6+(s[k][2]||.5)*.9));g.beginPath();g.moveTo(ox+s[k-1][0]*W,oy+s[k-1][1]*H);g.lineTo(ox+s[k][0]*W,oy+s[k][1]*H);g.stroke()}
+   if(s.length===1){g.beginPath();g.arc(ox+s[0][0]*W,oy+s[0][1]*H,W/400,0,7);g.fill()}});
+ },
+ draw(){const cv=this.cv;if(!cv)return;this.paint(cv.getContext("2d"),cv.width,cv.height)}
+};
+window.addEventListener("resize",()=>pad.size());
+
+/* ---------- send to Dad: one picture with the task and his work ---------- */
+function wrap(g,text,maxW){const out=[];String(text).split("\n").forEach(par=>{let line="";par.split(/\s+/).forEach(w=>{const t=line?line+" "+w:w;if(g.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t});out.push(line)});return out}
+function workImage(){
+  const n=st.day+1,d=DAYS[st.day],text=(st.drafts[n]||"").trim(),hasInk=(st.ink[n]||[]).length>0;
+  const W=1200,M=50,c=document.createElement("canvas"),g=c.getContext("2d");
+  g.font="34px Andika, sans-serif";const taskL=wrap(g,d.write,W-2*M);
+  g.font="36px Andika, sans-serif";const textL=text?wrap(g,text,W-2*M):[];
+  const padH=hasInk?Math.round((W-2*M)*(pad.cv&&pad.cv.clientWidth?pad.cv.clientHeight/pad.cv.clientWidth:.34)):0;
+  const H=M+60+20+taskL.length*46+30+(textL.length?textL.length*54+30:0)+(hasInk?padH+30:0)+M;
+  c.width=W;c.height=H;g.fillStyle="#ffffff";g.fillRect(0,0,W,H);
+  let y=M;g.fillStyle="#1f1a16";g.font="bold 48px Fredoka, Andika, sans-serif";g.textBaseline="top";
+  const dt=new Date();g.fillText(`Arthur · Day ${n} · ${dt.getDate()}/${dt.getMonth()+1}/${dt.getFullYear()}`,M,y);y+=80;
+  g.font="34px Andika, sans-serif";g.fillStyle="#6a5e52";taskL.forEach(l=>{g.fillText(l,M,y);y+=46});y+=30;
+  if(textL.length){g.fillStyle="#1f1a16";g.font="36px Andika, sans-serif";textL.forEach(l=>{g.fillText(l,M,y);y+=54});y+=30}
+  if(hasInk){const tmp={strokes:st.ink[n]};pad.paint.call(Object.assign({},pad,tmp),g,W-2*M,padH,M,y);g.strokeStyle="#eadfce";g.lineWidth=3;g.strokeRect(M,y,W-2*M,padH)}
+  return new Promise(r=>c.toBlob(b=>r(b),"image/png"));
+}
+async function sendToDad(){
+  const n=st.day+1,msg=$("#savemsg");
+  if(!(st.drafts[n]||"").trim()&&!(st.ink[n]||[]).length){msg.textContent="Write something first.";return}
+  const blob=await workImage();if(!blob){msg.textContent="Could not make the picture.";return}
+  const file=new File([blob],`Arthur-day${n}.png`,{type:"image/png"});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:`Arthur – Day ${n}`});msg.textContent="Sent ✓";return}}
+  catch(e){if(e&&e.name==="AbortError"){msg.textContent="";return}}
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+  msg.textContent="Picture saved ✓ Send it to Dad.";
+}
+
+/* ---------- recording (microphone) ---------- */
+let rec=null;
+async function toggleRec(i,btn){
+  if(rec&&rec.state==="recording"){rec.stop();return}
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+  catch(e){micOK=false;document.querySelectorAll(".mic").forEach(b=>b.hidden=true);const o=$("#out"+i);if(o)o.innerHTML='<p class="note">The microphone is blocked. Ask Dad to allow it in Settings › Safari › Microphone.</p>';return}
+  micOK=true;const chunks=[];
+  try{rec=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());return}
+  btn.classList.add("live");btn.innerHTML=ICON.mic+" Stop";
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());btn.classList.remove("live");btn.innerHTML=ICON.mic+" Record me";
+    const type=rec.mimeType||"audio/mp4",blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob);
+    const o=$("#out"+i);if(!o)return;o.innerHTML=`<p class="note">Listen to yourself, then press Listen to compare.</p><audio controls src="${url}"></audio>
+      <div class="row" style="margin-top:6px"><button class="btn" type="button" data-sendaudio="${i}">Send my reading to Dad</button></div>`;
+    o._blob=blob};
+  rec.start();
+}
+async function sendAudio(i){
+  const o=$("#out"+i);if(!o||!o._blob)return;const ext=/mp4|aac|m4a/.test(o._blob.type)?"m4a":/ogg/.test(o._blob.type)?"ogg":"webm";
+  const file=new File([o._blob],`Arthur-day${st.day+1}-reading${i+1}.${ext}`,{type:o._blob.type});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+}
+
+/* ---------- reading check (the iPad's speech recognition) ---------- */
+let dictOn=null;
+const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean);
+function startDict(i,btn){
+  if(!SR)return;
+  if(REC){try{REC.stop()}catch(e){}return}
+  const target=DAYS[st.day].read[i];let heard="";
+  try{REC=new SR()}catch(e){return}
+  REC.lang="en-GB";REC.interimResults=true;REC.continuous=false;REC.maxAlternatives=1;
+  btn.classList.add("live");btn.innerHTML=ICON.mic+" Listening… tap to stop";
+  REC.onresult=e=>{let fin="",tmp="";for(let k=0;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal)fin+=" "+t;else tmp+=" "+t}heard=fin;
+    const o=$("#out"+i);if(o)o.innerHTML=`<p class="heardtxt">Hearing: ${esc((fin+" "+tmp).trim())}</p>`;if(!fin)heard=(fin+" "+tmp)};
+  const done=()=>{btn.classList.remove("live");btn.innerHTML=ICON.mic+" Check my reading";REC=null;showMatch(i,target,heard)};
+  REC.onend=done;
+  REC.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){document.querySelectorAll(".check").forEach(b=>b.hidden=true);const o=$("#out"+i);if(o)o.innerHTML='<p class="note">Speech checking is off on this iPad (turn on Dictation in Settings).</p>'}};
+  try{REC.start()}catch(e){done()}
+}
+function showMatch(i,target,heard){
+  const got=new Set(norm(heard));let hit=0;const words=target.split(/\s+/);
+  const html=words.map(w=>{const k=norm(w)[0];if(!k)return esc(w);const ok=got.has(k);if(ok)hit++;return `<span class="${ok?"hit":"miss"}">${esc(w)}</span>`}).join(" ");
+  const el=$("#sent"+i);if(el)el.innerHTML=html;
+  const o=$("#out"+i);if(o)o.innerHTML=`<p class="heardtxt">I heard: “${esc(heard.trim()||"…")}”. Green words were clear. Try the underlined ones again.</p>`;
+}
+
+/* ---------- show features that this device supports ---------- */
+function lightUp(){
+  document.querySelectorAll(".check").forEach(b=>b.hidden=!SR);
+  document.querySelectorAll(".mic").forEach(b=>b.hidden=micOK===false);
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.day!=null){st.day=+t.dataset.day;saveLocal();render();window.scrollTo({top:0,behavior:"smooth"});return}
+  if(t.dataset.say!=null){say(t.dataset.say,false);return}
+  if(t.dataset.slow!=null){say(t.dataset.slow,true);return}
+  if(t.dataset.word!=null){const w=t.dataset.word,n=st.day+1;say(w,false);(st.heard[n]=st.heard[n]||{})[w]=1;t.classList.add("heard");t.lastElementChild.outerHTML=ICON.chk;saveProgress();return}
+  if(t.id==="allslow"){say(DAYS[st.day].words.join(". ")+".",true);return}
+  if(t.id==="play"){say(game.cur,false);return}
+  if(t.id==="again"){game.start();return}
+  if(t.dataset.pick!=null){game.pick(t.dataset.pick,t);return}
+  if(t.dataset.rec!=null){toggleRec(+t.dataset.rec,t);return}
+  if(t.dataset.sendaudio!=null){sendAudio(+t.dataset.sendaudio);return}
+  if(t.dataset.dict!=null){startDict(+t.dataset.dict,t);return}
+  if(t.dataset.mode){const n=st.day+1;st.mode[n]=t.dataset.mode;saveLocal();
+    document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===st.mode[n]));
+    $("#typebox").hidden=st.mode[n]!=="type";$("#penbox").hidden=st.mode[n]!=="pen";if(st.mode[n]==="pen")pad.size();return}
+  if(t.id==="undo"){pad.strokes.pop();pad.draw();saveLocal();return}
+  if(t.id==="clear"){pad.strokes.length=0;pad.draw();saveLocal();return}
+  if(t.id==="send"){sendToDad();return}
+  if(t.id==="done"){const n=st.day+1;if(st.done[n]){if(st.day<9){st.day++;saveLocal();render();window.scrollTo({top:0,behavior:"smooth"})}return}
+    st.done[n]=true;saveProgress();render();return}
+});
+document.addEventListener("input",e=>{if(e.target.id==="txt"){st.drafts[st.day+1]=e.target.value;saveLocal();const m=$("#savemsg");if(m)m.textContent=""}});
+
+render();
+}
+</script>
+</body>
+</html>
